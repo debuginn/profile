@@ -48,80 +48,10 @@
       "caption": "把选择，放回自己的生活里。"
     }
   },
-  "announcements": [
-    {
-      "id": "ant-macau-alipay-transfer-2026-10",
-      "show": true,
-      "date": "2026-10-25",
-      "logo": "/ant-bank-macau-logo.webp",
-      "text": "蚂蚁银行澳门汇款更方便！经澳门支付宝免费汇至内地支付宝，最快秒到账，自动兑换人民币。",
-      "startTime": "2026-10-25T00:00:00+08:00",
-      "scope": [
-        "home",
-        "ant-bank-macau"
-      ]
-    },
-    {
-      "id": "ant-macau-oct-2026",
-      "show": true,
-      "date": "2026-10-01",
-      "label": "10月活动",
-      "logo": "/ant-bank-macau-logo.webp",
-      "text": "澳门蚂蚁银行10月活动更新：开户券、入金3000港币享阿里/小米股票与三个月0佣金权益，渠道入口已同步。",
-      "startTime": "2026-10-01T00:00:00+08:00",
-      "endTime": "2026-10-31T23:59:59+08:00",
-      "scope": [
-        "home",
-        "ant-bank-macau"
-      ]
-    },
-    {
-      "id": "ant-macau-2026-08",
-      "date": "2026-08-20",
-      "label": "预约提示",
-      "logo": "/ant-bank-macau-logo.webp",
-      "text": "澳门蚂蚁银行到店开户建议提前预约，携带港澳通行证原件",
-      "startTime": "2026-08-01T00:00:00+08:00",
-      "endTime": "2026-12-31T23:59:59+08:00",
-      "scope": [
-        "home",
-        "ant-bank-macau"
-      ]
-    },
-    {
-      "id": "plural-regional-bank-guide",
-      "show": true,
-      "label": "资料更新",
-      "logo": "/brand/duoyuanpai-mark-700.webp",
-      "text": "大陆、香港、澳门、新加坡与英国银行品牌资料已统一整理",
-      "scope": [
-        "home"
-      ]
-    },
-    {
-      "id": "plural-iassets-guide",
-      "show": true,
-      "label": "工具推荐",
-      "logo": "/iassets-logo.png",
-      "text": "使用 iAssets 知盈记录家庭资产、负债与长期目标",
-      "action": {
-        "label": "了解更多",
-        "href": "https://iassets.debuginn.com/zh/"
-      },
-      "scope": [
-        "home"
-      ]
-    }
-  ],
-  "logoBySlug": {
-    "ant-bank-macau": "/ant-bank-macau-logo.webp"
-  },
-  "registerUrlBySlug": {
-    "ant-bank-macau": "https://render.alipay.com/p/c/180020570000149153/index.html?invite-code=LPCPRHSF"
-  },
-  "cardGradientBySlug": {
-    "ant-bank-macau": "bg-[linear-gradient(135deg,#0a3fa8_0%,#1565d8_54%,#3d8ef0_115%)]"
-  },
+  "announcements": [],
+  "logoBySlug": {},
+  "registerUrlBySlug": {},
+  "cardGradientBySlug": {},
   "poster": {
     "editorial": {
       "backgrounds": [
