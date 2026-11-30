@@ -492,7 +492,7 @@
         "label": "Blog",
         "href": "https://blog.debuginn.com",
         "icon": "blog",
-        "followers": 411
+        "followers": 410
       },
       {
         "label": "微信",
@@ -529,13 +529,13 @@
         "label": "Telegram",
         "href": "https://t.me/tdebuginn",
         "icon": "https://static.debuginn.com/2026052916fIxC.svg",
-        "followers": 515
+        "followers": 493
       },
       {
         "label": "Discord",
         "href": "https://discord.gg/RF33jPV2r",
         "icon": "discord",
-        "followers": 10
+        "followers": 11
       },
       {
         "label": "GitHub",
