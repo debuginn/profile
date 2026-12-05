@@ -22,7 +22,13 @@ jobs:
   prepare:
     name: Refresh site data
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 20
+    env:
+      EXTENSIONS_ENABLED: ${{ secrets.HUGO_EXTENSIONS_READ_TOKEN != '' }}
     outputs:
+      extensions: ${{ steps.extensions.outputs.staged }}
       skip: ${{ steps.gate.outputs.skip }}
     steps:
       - uses: actions/checkout@v4
@@ -33,11 +39,53 @@ jobs:
         with:
           node-version: 22
 
+      - name: Checkout FlyBay source
+        if: env.EXTENSIONS_ENABLED == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: debuginn/flyBay
+          ref: main
+          token: ${{ secrets.HUGO_EXTENSIONS_READ_TOKEN }}
+          path: .extension-sources/flyBay
+          persist-credentials: false
+
+      - name: Checkout Plural source
+        if: env.EXTENSIONS_ENABLED == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: debuginn/Plural
+          ref: main
+          token: ${{ secrets.HUGO_EXTENSIONS_READ_TOKEN }}
+          path: .extension-sources/plural
+          persist-credentials: false
+
+      - name: Build Hugo project extensions
+        id: extensions
+        run: |
+          if [[ "$EXTENSIONS_ENABLED" != 'true' ]]; then
+            echo '::notice::HUGO_EXTENSIONS_READ_TOKEN is not configured; building pinned extensions.'
+            exit 0
+          fi
+          npm --prefix .extension-sources/flyBay ci --no-audit --no-fund
+          npm --prefix .extension-sources/plural ci --no-audit --no-fund
+          node scripts/stage-hugo-extensions.mjs .extension-sources/flyBay .extension-sources/plural "$RUNNER_TEMP/hugo-extensions"
+          tar -C "$RUNNER_TEMP/hugo-extensions" -czf "$RUNNER_TEMP/hugo-extensions.tar.gz" .
+          echo 'staged=true' >> "$GITHUB_OUTPUT"
+
+      - name: Upload Hugo extensions
+        if: steps.extensions.outputs.staged == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: hugo-extensions
+          path: ${{ runner.temp }}/hugo-extensions.tar.gz
+          if-no-files-found: error
+          retention-days: 1
+
       - name: Refresh blog and gate scheduled runs
         id: gate
         run: |
           npm run gen:blog
-          if [[ "${{ github.event_name }}" == "schedule" ]] && git diff --quiet -- site.json site.cn.json; then
+          if [[ "${{ github.event_name }}" == "schedule" && "$EXTENSIONS_ENABLED" != "true" ]] && git diff --quiet -- site.json site.cn.json; then
             echo "Scheduled run with no content changes; skipping deploy."
             echo "skip=true" >> "$GITHUB_OUTPUT"
           fi
@@ -73,6 +121,19 @@ jobs:
           git config --global url."git@github.com:".insteadOf "https://github.com/"
           git submodule sync --recursive
           git submodule update --init --recursive
+
+      - name: Download Hugo extensions
+        if: needs.prepare.outputs.extensions == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: hugo-extensions
+          path: ${{ runner.temp }}
+
+      - name: Apply generated extension snapshot
+        if: needs.prepare.outputs.extensions == 'true'
+        run: |
+          rm -rf extensions/plural themes/hugo-theme-debuginn/extensions/flybay/public
+          tar -xzf "$RUNNER_TEMP/hugo-extensions.tar.gz" -C "$GITHUB_WORKSPACE"
 
       - uses: peaceiris/actions-hugo@v2
         with:
@@ -118,6 +179,19 @@ jobs:
           git config --global url."git@github.com:".insteadOf "https://github.com/"
           git submodule sync --recursive
           git submodule update --init --recursive
+
+      - name: Download Hugo extensions
+        if: needs.prepare.outputs.extensions == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: hugo-extensions
+          path: ${{ runner.temp }}
+
+      - name: Apply generated extension snapshot
+        if: needs.prepare.outputs.extensions == 'true'
+        run: |
+          rm -rf extensions/plural themes/hugo-theme-debuginn/extensions/flybay/public
+          tar -xzf "$RUNNER_TEMP/hugo-extensions.tar.gz" -C "$GITHUB_WORKSPACE"
 
       - uses: peaceiris/actions-hugo@v2
         with:
