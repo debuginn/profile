@@ -3,7 +3,9 @@
 <html lang="{{ default site.Language.Lang $cfg.site.lang }}">
   <head>
     {{ partial "head.html" . }}
-    <meta name="google-adsense-account" content="ca-pub-7167312285165454">
+    {{ with site.Params.googleAdsenseAccount }}
+    <meta name="google-adsense-account" content="{{ . }}">
+    {{ end }}
   </head>
   <body>{{ block "main" . }}{{ end }}{{ partial "scripts.html" . }}</body>
 </html>
