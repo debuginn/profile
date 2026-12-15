@@ -1,0 +1,11 @@
+{{- $cfg := partial "functions/site-config.html" . -}}
+<!doctype html>
+<html lang="{{ default site.Language.Lang $cfg.site.lang }}">
+  <head>
+    {{ partial "head.html" . }}
+    {{ with site.Params.googleAdsenseAccount }}
+    <meta name="google-adsense-account" content="{{ . }}">
+    {{ end }}
+  </head>
+  <body>{{ block "main" . }}{{ end }}{{ partial "scripts.html" . }}</body>
+</html>
