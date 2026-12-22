@@ -15,7 +15,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: deploy
+  group: ${{ github.ref == 'refs/heads/main' && 'deploy' || format('deploy-{0}', github.ref) }}
   cancel-in-progress: true
 
 jobs:
@@ -106,21 +106,25 @@ jobs:
     if: needs.prepare.outputs.skip != 'true'
     runs-on: ubuntu-latest
     steps:
-      - uses: webfactory/ssh-agent@v0.9.1
-        with:
-          ssh-private-key: ${{ secrets.FLYBAY_DEPLOY_KEY }}
-
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
           fetch-depth: 0
+          submodules: true
           persist-credentials: false
 
-      - name: Fetch pinned submodules via SSH
-        run: |
-          git config --global url."git@github.com:".insteadOf "https://github.com/"
-          git submodule sync --recursive
-          git submodule update --init --recursive
+      - name: Resolve the pinned FlyBay adapter
+        id: flybay-adapter
+        run: echo "ref=$(git -C themes/hugo-theme-debuginn rev-parse HEAD:extensions/flybay)" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout the pinned FlyBay adapter
+        uses: actions/checkout@v4
+        with:
+          repository: debuginn/flyBay
+          ref: ${{ steps.flybay-adapter.outputs.ref }}
+          token: ${{ secrets.HUGO_EXTENSIONS_READ_TOKEN }}
+          path: themes/hugo-theme-debuginn/extensions/flybay
+          persist-credentials: false
 
       - name: Download Hugo extensions
         if: needs.prepare.outputs.extensions == 'true'
@@ -164,21 +168,25 @@ jobs:
     if: needs.prepare.outputs.skip != 'true'
     runs-on: ubuntu-latest
     steps:
-      - uses: webfactory/ssh-agent@v0.9.1
-        with:
-          ssh-private-key: ${{ secrets.FLYBAY_DEPLOY_KEY }}
-
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
           fetch-depth: 0
+          submodules: true
           persist-credentials: false
 
-      - name: Fetch pinned submodules via SSH
-        run: |
-          git config --global url."git@github.com:".insteadOf "https://github.com/"
-          git submodule sync --recursive
-          git submodule update --init --recursive
+      - name: Resolve the pinned FlyBay adapter
+        id: flybay-adapter
+        run: echo "ref=$(git -C themes/hugo-theme-debuginn rev-parse HEAD:extensions/flybay)" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout the pinned FlyBay adapter
+        uses: actions/checkout@v4
+        with:
+          repository: debuginn/flyBay
+          ref: ${{ steps.flybay-adapter.outputs.ref }}
+          token: ${{ secrets.HUGO_EXTENSIONS_READ_TOKEN }}
+          path: themes/hugo-theme-debuginn/extensions/flybay
+          persist-credentials: false
 
       - name: Download Hugo extensions
         if: needs.prepare.outputs.extensions == 'true'
