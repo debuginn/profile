@@ -1,3 +1,4 @@
 [submodule "themes/hugo-theme-debuginn"]
 	path = themes/hugo-theme-debuginn
 	url = ../hugo-theme-debuginn.git
+	branch = compat/hugo-0.173-profile

@@ -141,7 +141,7 @@ jobs:
 
       - uses: peaceiris/actions-hugo@v2
         with:
-          hugo-version: "0.163.3"
+          hugo-version: "0.173.0"
           extended: true
 
       - uses: actions/download-artifact@v4
@@ -203,7 +203,7 @@ jobs:
 
       - uses: peaceiris/actions-hugo@v2
         with:
-          hugo-version: "0.163.3"
+          hugo-version: "0.173.0"
           extended: true
 
       - uses: actions/download-artifact@v4
