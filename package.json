@@ -5,8 +5,8 @@
   "scripts": {
     "setup": "git submodule update --init --recursive",
     "dev": "node scripts/ensure-hugo-submodules.mjs && node scripts/prepare-hugo-data.mjs com && hugo server --disableFastRender --destination dist",
-    "build": "node scripts/ensure-hugo-submodules.mjs && node scripts/prepare-hugo-data.mjs com && hugo --minify --gc --destination dist",
-    "build:cn": "node scripts/ensure-hugo-submodules.mjs && node scripts/prepare-hugo-data.mjs cn && hugo --minify --gc --baseURL https://debuginn.cn/ --destination dist",
+    "build": "node scripts/ensure-hugo-submodules.mjs && node scripts/prepare-hugo-data.mjs com && hugo --minify --gc --destination dist && scripts/write-build-version.sh dist",
+    "build:cn": "node scripts/ensure-hugo-submodules.mjs && node scripts/prepare-hugo-data.mjs cn && hugo --minify --gc --baseURL https://debuginn.cn/ --destination dist && scripts/write-build-version.sh dist",
     "gen:lqip": "node scripts/gen-lqip.mjs",
     "gen:blog": "node scripts/gen-blog.mjs"
   },
