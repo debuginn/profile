@@ -151,7 +151,7 @@ jobs:
       - name: Build com site
         run: |
           node scripts/prepare-hugo-data.mjs com
-          scripts/build-site.sh dist --minify --gc --baseURL https://debuginn.com/
+          hugo --minify --gc --baseURL https://debuginn.com/ --destination dist
 
       - name: Deploy to com branch
         if: github.ref == 'refs/heads/main'
@@ -213,7 +213,7 @@ jobs:
       - name: Build cn site
         run: |
           node scripts/prepare-hugo-data.mjs cn
-          scripts/build-site.sh dist --minify --gc --baseURL https://debuginn.cn/
+          hugo --minify --gc --baseURL https://debuginn.cn/ --destination dist
 
       - name: Deploy to cn branch
         if: github.ref == 'refs/heads/main'

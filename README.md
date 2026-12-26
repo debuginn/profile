@@ -90,7 +90,3 @@ private source repository or an additional deploy key.
 Pushes to `preview` build both variants without publishing. Pushes to `main`
 build and publish the static output to the `com` and `cn` branches. Scheduled
 runs refresh the latest blog entries before building.
-
-## Build version
-
-Production builds publish `/build-version.json` with `YYYYMMDD` plus the short Git commit and the full source commit. Versions are generated during the build; no manual semantic version bump is required.
