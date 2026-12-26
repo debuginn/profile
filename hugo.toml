@@ -5,6 +5,7 @@ theme = "hugo-theme-debuginn"
 disableKinds = ["taxonomy", "term"]
 
 [params]
+  buildVersion = ""
   googleAdsenseAccount = "ca-pub-7167312285165454"
 
 [outputs]
