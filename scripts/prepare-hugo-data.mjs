@@ -16,15 +16,10 @@ if (!(variant in sources)) {
 
 const dataDir = resolve(root, "data");
 const themeDir = resolve(root, "themes/hugo-theme-debuginn");
-const revision = execFileSync(
-  "git",
-  ["-C", themeDir, "describe", "--tags", "--always", "--dirty"],
-  { encoding: "utf8" },
-).trim();
-const releaseVersion = revision.match(/^v?\d+\.\d+\.\d+/)?.[0];
-const version = releaseVersion
-  ? ` ${releaseVersion.startsWith("v") ? releaseVersion : `v${releaseVersion}`}`
-    : ` @${revision}`;
+const revision = execFileSync("git", ["-C", themeDir, "rev-parse", "--short=7", "HEAD"], { encoding: "utf8" }).trim();
+const today = new Date();
+const stamp = `${today.getFullYear()}${String(today.getMonth() + 1).padStart(2, "0")}${String(today.getDate()).padStart(2, "0")}`;
+const version = ` ${stamp}${revision}`;
 
 const siteData = JSON.parse(
   await readFile(resolve(root, sources[variant]), "utf8"),
